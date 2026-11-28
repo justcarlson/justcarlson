@@ -1,15 +1,7 @@
 name: Update GitHub Stats
 
 on:
-  schedule:
-    - cron: "0 */12 * * *"
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/update-stats.yml'
-      - 'scripts/add-genesis-footer.py'
 
 permissions:
   contents: write
