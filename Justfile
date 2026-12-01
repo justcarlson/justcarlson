@@ -5,6 +5,6 @@ default: check
 
 # Lint workflows, then run the script tests.
 check:
-    actionlint
+    actionlint .github/workflows/*.yml
     python3 -m py_compile scripts/add-genesis-footer.py scripts/test-genesis-footer.py
     python3 scripts/test-genesis-footer.py
