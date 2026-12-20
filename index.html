@@ -1,23 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub Profile Preview - justcarlson</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown-dark.min.css">
+  <meta name="theme-color" content="#161616">
+  <title>GitHub Profile Preview - justcarlsondev.</title>
   <style>
     :root {
-      /* Tokyo Night Colors */
-      --bg-primary: #1a1b26;
-      --bg-secondary: #24283b;
-      --bg-tertiary: #1f2335;
-      --text-primary: #a9b1d6;
-      --text-secondary: #565f89;
-      --accent-blue: #7aa2f7;
-      --accent-green: #9ece6a;
-      --accent-purple: #bb9af7;
-      --accent-orange: #ff9e64;
-      --border-color: #414868;
+      /* Charcoal Signal palette */
+      --charcoal-950: #111111;
+      --charcoal-900: #161616;
+      --charcoal-800: #1E1E1D;
+      --charcoal-700: #2A2A2A;
+      --paper-100: #F4F3EF;
+      --paper-200: #E6E4DC;
+      --text-100: #F2F2F0;
+      --text-300: #A8A8A4;
+      --text-500: #70706E;
+      --crimson: #DC143C;
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: var(--charcoal-900);
+      --bg-secondary: var(--charcoal-800);
+      --bg-tertiary: var(--charcoal-950);
+      --text-primary: var(--text-100);
+      --text-secondary: var(--text-300);
+      --text-muted: var(--text-500);
+      --accent: var(--crimson);
+      --border-color: var(--charcoal-700);
+      --code-text: var(--paper-100);
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: var(--paper-100);
+      --bg-secondary: var(--paper-200);
+      --bg-tertiary: #FFFFFF;
+      --text-primary: var(--charcoal-900);
+      --text-secondary: var(--charcoal-700);
+      --text-muted: var(--text-500);
+      --accent: var(--crimson);
+      --border-color: #D5D2C9;
+      --code-text: var(--charcoal-900);
     }
 
     * {
@@ -31,6 +55,7 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
@@ -69,9 +94,40 @@
       color: var(--text-primary);
     }
 
+    .header-dot {
+      color: var(--accent);
+    }
+
     .header-subtitle {
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 14px;
+    }
+
+    .theme-toggle {
+      margin-left: auto;
+      display: inline-flex;
+      gap: 4px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 3px;
+    }
+
+    .theme-toggle button {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 0;
+      border-radius: 4px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .theme-toggle button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--text-100);
     }
 
     .markdown-body {
@@ -91,30 +147,27 @@
 
     .markdown-body hr {
       background-color: var(--border-color);
+      border: 0;
+      height: 1px;
     }
 
     .markdown-body a {
-      color: var(--accent-blue);
+      color: var(--accent);
     }
 
     .markdown-body blockquote {
-      border-left-color: var(--accent-purple);
+      border-left-color: var(--accent);
       color: var(--text-secondary);
     }
 
     .markdown-body code {
       background-color: var(--bg-secondary);
-      color: var(--accent-orange);
-    }
-
-    .markdown-body pre {
-      background-color: var(--bg-tertiary);
-      border: 1px solid var(--border-color);
+      color: var(--code-text);
     }
 
     .preview-note {
       background: var(--bg-secondary);
-      border: 1px solid var(--accent-blue);
+      border: 1px solid var(--accent);
       border-radius: 6px;
       padding: 12px 16px;
       margin-bottom: 24px;
@@ -123,27 +176,18 @@
     }
 
     .preview-note strong {
-      color: var(--accent-blue);
+      color: var(--accent);
     }
 
-    /* Center alignment for div elements */
     .markdown-body div[align="center"] {
       text-align: center;
     }
 
-    /* Badge styling */
-    .markdown-body img[src*="shields.io"],
-    .markdown-body img[src*="skillicons.dev"] {
-      margin: 4px;
-    }
-
-    /* Responsive images */
     .markdown-body img {
       max-width: 100%;
       height: auto;
     }
 
-    /* Picture element for snake */
     .markdown-body picture {
       display: block;
       text-align: center;
@@ -151,9 +195,9 @@
 
     .markdown-body picture img {
       max-width: 100%;
+      border-radius: 6px;
     }
 
-    /* Collapsible details styling */
     .markdown-body details {
       background: var(--bg-primary);
       border: 1px solid var(--border-color);
@@ -175,18 +219,42 @@
       padding-bottom: 0.5em;
     }
 
-    /* Footer */
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .links-row a {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-100);
+      background: var(--charcoal-800);
+      border: 1px solid var(--charcoal-700);
+      border-radius: 4px;
+      padding: 6px 12px;
+    }
+
+    .links-row a.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
     .footer {
       text-align: center;
       padding: 24px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 12px;
       border-top: 1px solid var(--border-color);
       margin-top: 40px;
     }
 
     .footer a {
-      color: var(--accent-blue);
+      color: var(--accent);
       text-decoration: none;
     }
 
@@ -198,47 +266,48 @@
 <body>
   <header class="header">
     <div class="header-content">
-      <svg class="header-logo" viewBox="0 0 16 16">
+      <svg class="header-logo" viewBox="0 0 16 16" aria-hidden="true">
         <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
       </svg>
-      <span class="header-title">justcarlson</span>
+      <span class="header-title">justcarlson<span class="header-dot">dev.</span></span>
       <span class="header-subtitle">/ README.md preview</span>
+      <div class="theme-toggle" role="group" aria-label="Preview theme">
+        <button type="button" data-theme-set="dark" aria-pressed="true">Dark</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <div class="preview-note">
-      <strong>Preview Mode:</strong> This is a local preview of your GitHub profile README. Some dynamic elements (like the snake animation) will only work after deploying to GitHub.
+      <strong>Preview Mode:</strong> Local preview of the Charcoal Signal GitHub profile README. Toggle Dark/Light to preview each banner. Snake and stats SVGs are refreshed by GitHub Actions.
     </div>
 
     <article class="markdown-body">
       <!-- README.md for github.com/justcarlson -->
 
       <div align="center">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.png" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.png" />
+          <img id="theme-banner" src="./assets/banner-dark.png" alt="justcarlsondev. — Justin Carlson / AI · Homelab · Systems" width="100%" />
+        </picture>
 
-        <a href="https://git.io/typing-svg">
-          <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&pause=1000&color=7AA2F7&center=true&vCenter=true&width=600&lines=Hey%2C+I'm+Justin;Enterprise-AI-Platform-Administrator;Learning+to+build+with+AI;Homelab+enthusiast" alt="Typing SVG" />
-        </a>
-
-        <p>
-          <a href="https://linkedin.com/in/justincarlson0">
-            <img src="https://img.shields.io/badge/LinkedIn-414868?style=flat-square&logo=linkedin&logoColor=a9b1d6" alt="LinkedIn" />
-          </a>
-          <a href="mailto:justincarlson0@gmail.com">
-            <img src="https://img.shields.io/badge/Email-414868?style=flat-square&logo=gmail&logoColor=a9b1d6" alt="Email" />
-          </a>
-          <a href="https://github.com/justcarlson">
-            <img src="https://img.shields.io/badge/GitHub-414868?style=flat-square&logo=github&logoColor=a9b1d6" alt="GitHub" />
-          </a>
-        </p>
-
+        <div class="links-row">
+          <a class="primary" href="https://justcarlson.com">Website</a>
+          <a href="https://www.youtube.com/@justcarlsondev">YouTube</a>
+          <a href="https://www.twitch.tv/justcarlsondev">Twitch</a>
+          <a href="https://linkedin.com/in/justincarlson0">LinkedIn</a>
+          <a href="mailto:justincarlson0@gmail.com">Email</a>
+          <a href="https://github.com/justcarlson">GitHub</a>
+        </div>
       </div>
 
       <hr>
 
       <h2>About Me</h2>
 
-      <p>Technical Support Engineer learning to build with AI. Currently exploring MCP, AI agents, and infrastructure automation while running a homelab.</p>
+      <p>Enterprise AI Platform Administrator building with AI. Currently exploring MCP, AI agents, and infrastructure automation.</p>
 
       <blockquote>
         <p><em>"It is never too late to be what you might have been."</em><br>
@@ -251,16 +320,16 @@
         <summary>🛠 Tech Stack</summary>
         <br>
         <p>
-          <img src="https://img.shields.io/badge/Python-414868?style=flat-square&logo=python&logoColor=a9b1d6" alt="Python" />
-          <img src="https://img.shields.io/badge/TypeScript-414868?style=flat-square&logo=typescript&logoColor=a9b1d6" alt="TypeScript" />
-          <img src="https://img.shields.io/badge/Shell-414868?style=flat-square&logo=gnubash&logoColor=a9b1d6" alt="Shell" />
-          <img src="https://img.shields.io/badge/Docker-414868?style=flat-square&logo=docker&logoColor=a9b1d6" alt="Docker" />
-          <img src="https://img.shields.io/badge/Linux-414868?style=flat-square&logo=linux&logoColor=a9b1d6" alt="Linux" />
-          <img src="https://img.shields.io/badge/Git-414868?style=flat-square&logo=git&logoColor=a9b1d6" alt="Git" />
+          <img src="https://img.shields.io/badge/Python-1E1E1D?style=flat-square&labelColor=161616&logo=python&logoColor=F2F2F0" alt="Python" />
+          <img src="https://img.shields.io/badge/TypeScript-1E1E1D?style=flat-square&labelColor=161616&logo=typescript&logoColor=F2F2F0" alt="TypeScript" />
+          <img src="https://img.shields.io/badge/Shell-1E1E1D?style=flat-square&labelColor=161616&logo=gnubash&logoColor=F2F2F0" alt="Shell" />
+          <img src="https://img.shields.io/badge/Docker-1E1E1D?style=flat-square&labelColor=161616&logo=docker&logoColor=F2F2F0" alt="Docker" />
+          <img src="https://img.shields.io/badge/Linux-1E1E1D?style=flat-square&labelColor=161616&logo=linux&logoColor=F2F2F0" alt="Linux" />
+          <img src="https://img.shields.io/badge/Git-1E1E1D?style=flat-square&labelColor=161616&logo=git&logoColor=F2F2F0" alt="Git" />
         </p>
         <p>
-          <a href="https://anthropic.com"><img src="https://img.shields.io/badge/Claude-414868?style=flat-square&logo=anthropic&logoColor=a9b1d6" alt="Claude" /></a>
-          <a href="https://opencode.ai"><img src="https://img.shields.io/badge/OpenCode-414868?style=flat-square&logoColor=a9b1d6" alt="OpenCode" /></a>
+          <a href="https://anthropic.com"><img src="https://img.shields.io/badge/Claude-1E1E1D?style=flat-square&labelColor=161616&logo=anthropic&logoColor=F2F2F0" alt="Claude" /></a>
+          <a href="https://opencode.ai"><img src="https://img.shields.io/badge/OpenCode-1E1E1D?style=flat-square&labelColor=161616&logoColor=F2F2F0" alt="OpenCode" /></a>
         </p>
       </details>
 
@@ -268,59 +337,72 @@
         <summary>🏠 My Homelab</summary>
         <br>
         <p>
-          <a href="https://www.proxmox.com/"><img src="https://img.shields.io/badge/Proxmox-414868?style=flat-square&logo=proxmox&logoColor=a9b1d6" alt="Proxmox" /></a>
-          <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-414868?style=flat-square&logo=docker&logoColor=a9b1d6" alt="Docker" /></a>
-          <a href="https://dokploy.com/"><img src="https://img.shields.io/badge/Dokploy-414868?style=flat-square&logoColor=a9b1d6" alt="Dokploy" /></a>
-          <a href="https://tailscale.com/"><img src="https://img.shields.io/badge/Tailscale-414868?style=flat-square&logo=tailscale&logoColor=a9b1d6" alt="Tailscale" /></a>
-          <a href="https://traefik.io/"><img src="https://img.shields.io/badge/Traefik-414868?style=flat-square&logo=traefikproxy&logoColor=a9b1d6" alt="Traefik" /></a>
-          <a href="https://www.wireguard.com/"><img src="https://img.shields.io/badge/WireGuard-414868?style=flat-square&logo=wireguard&logoColor=a9b1d6" alt="WireGuard" /></a>
-          <a href="https://ui.com/"><img src="https://img.shields.io/badge/Ubiquiti-414868?style=flat-square&logo=ubiquiti&logoColor=a9b1d6" alt="Ubiquiti" /></a>
+          <a href="https://www.proxmox.com/"><img src="https://img.shields.io/badge/Proxmox-1E1E1D?style=flat-square&labelColor=161616&logo=proxmox&logoColor=F2F2F0" alt="Proxmox" /></a>
+          <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-1E1E1D?style=flat-square&labelColor=161616&logo=docker&logoColor=F2F2F0" alt="Docker" /></a>
+          <a href="https://dokploy.com/"><img src="https://img.shields.io/badge/Dokploy-1E1E1D?style=flat-square&labelColor=161616&logoColor=F2F2F0" alt="Dokploy" /></a>
+          <a href="https://tailscale.com/"><img src="https://img.shields.io/badge/Tailscale-1E1E1D?style=flat-square&labelColor=161616&logo=tailscale&logoColor=F2F2F0" alt="Tailscale" /></a>
+          <a href="https://traefik.io/"><img src="https://img.shields.io/badge/Traefik-1E1E1D?style=flat-square&labelColor=161616&logo=traefikproxy&logoColor=F2F2F0" alt="Traefik" /></a>
+          <a href="https://www.wireguard.com/"><img src="https://img.shields.io/badge/WireGuard-1E1E1D?style=flat-square&labelColor=161616&logo=wireguard&logoColor=F2F2F0" alt="WireGuard" /></a>
+          <a href="https://ui.com/"><img src="https://img.shields.io/badge/Ubiquiti-1E1E1D?style=flat-square&labelColor=161616&logo=ubiquiti&logoColor=F2F2F0" alt="Ubiquiti" /></a>
         </p>
         <blockquote>
           <p>Multi-server Dokploy deployment with Tailscale mesh, running containerized apps on Proxmox VE with Traefik for SSL/routing.</p>
         </blockquote>
       </details>
 
-      <details>
+      <details open>
         <summary>📊 GitHub Stats</summary>
         <br>
         <div align="center">
-          <a href="https://github.com/justcarlson">
-            <img src="https://github-readme-stats.vercel.app/api?username=justcarlson&show_icons=true&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&text_color=a9b1d6&icon_color=9ece6a" alt="Justin's GitHub Stats" />
-          </a>
+          <img src="./assets/github-stats.svg" alt="GitHub Stats" />
         </div>
         <br>
         <div align="center">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/justcarlson/justcarlson/output/github-snake-dark.svg" />
-            <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/justcarlson/justcarlson/output/github-snake.svg" />
-            <img alt="github-snake" src="https://raw.githubusercontent.com/justcarlson/justcarlson/output/github-snake-dark.svg" />
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg" />
+            <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg" />
+            <img id="theme-snake" src="./assets/github-snake-dark.svg" alt="GitHub contribution snake" width="100%" />
           </picture>
-          <p style="color: #565f89; font-size: 12px;"><em>(Snake animation will appear after GitHub Action runs)</em></p>
-        </div>
-      </details>
-
-      <details open>
-        <summary>🧪 Genesis Block Footer Preview</summary>
-        <br>
-        <div align="center">
-          <img src="./assets/test-snake.svg" alt="Genesis Block Footer Preview" style="max-width: 100%;" />
-          <p style="color: #565f89; font-size: 12px;"><em>Preview of the Bitcoin genesis block hex dump footer</em></p>
         </div>
       </details>
 
       <hr>
 
       <div align="center">
-        <img src="https://komarev.com/ghpvc/?username=justcarlson&color=414868&style=flat-square&label=Profile+Views" alt="Profile Views" />
+        <img src="https://komarev.com/ghpvc/?username=justcarlson&color=DC143C&style=flat-square&label=Profile+Views" alt="Profile Views" />
       </div>
-
     </article>
   </main>
 
   <footer class="footer">
     <p>Preview generated for <a href="https://github.com/justcarlson">github.com/justcarlson</a></p>
-    <p>To deploy: Create a repository named <code>justcarlson</code> and add the README.md</p>
+    <p>Charcoal Signal · <code>#161616</code> · <code>#1E1E1D</code> · <code>#F2F2F0</code> · <code>#DC143C</code></p>
   </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var banner = document.getElementById('theme-banner');
+      var snake = document.getElementById('theme-snake');
+      var buttons = document.querySelectorAll('[data-theme-set]');
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        banner.setAttribute('src', theme === 'dark' ? './assets/banner-dark.png' : './assets/banner-light.png');
+        snake.setAttribute('src', theme === 'dark' ? './assets/github-snake-dark.svg' : './assets/github-snake.svg');
+        if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#161616' : '#F4F3EF');
+        buttons.forEach(function (button) {
+          button.setAttribute('aria-pressed', button.getAttribute('data-theme-set') === theme ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setTheme(button.getAttribute('data-theme-set'));
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

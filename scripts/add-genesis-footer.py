@@ -22,10 +22,10 @@ GENESIS_HEX_DUMP = [
     ("000000C0", "6F 72 20 62 61 6E 6B 73 FF FF FF FF 01 00 F2 05", "or banksÿÿÿÿ..ò."),
 ]
 
-# Colors - same for both light and dark modes
+# Colors - Charcoal Signal palette; Bitcoin orange kept for the genesis ASCII easter egg
 COLORS = {
-    "addr": "#565f89",   # Muted Tokyo Night gray
-    "hex": "#a9b1d6",    # Tokyo Night text
+    "addr": "#70706E",   # Muted Charcoal Signal gray
+    "hex": "#A8A8A4",    # Charcoal Signal text
     "ascii": "#F7931A",  # Bitcoin orange
 }
 
