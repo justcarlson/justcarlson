@@ -33,24 +33,24 @@ jobs:
             echo "This directory contains auto-generated GitHub stats and visualizations." >> assets/README.md
           fi
 
-      - name: 3. Generate GitHub Snake Animation (Light - Tokyo Night Blue)
+      - name: 3. Generate GitHub Snake Animation (Light - Charcoal Signal)
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: justcarlson
           outputs: |
-            assets/github-snake.svg?color_snake=#7aa2f7&color_dots=#1a1b26,#24283b,#414868,#565f89,#7aa2f7
+            assets/github-snake.svg?color_snake=#DC143C&color_dots=#F4F3EF,#E6E4DC,#D5D2C9,#70706E,#161616
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 3a. Add Genesis Block Footer (Light)
         run: python3 scripts/add-genesis-footer.py assets/github-snake.svg light
 
-      - name: 4. Generate GitHub Snake Animation (Dark - Tokyo Night Green)
+      - name: 4. Generate GitHub Snake Animation (Dark - Charcoal Signal)
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: justcarlson
           outputs: |
-            assets/github-snake-dark.svg?palette=github-dark&color_snake=#9ece6a&color_dots=#1a1b26,#24283b,#414868,#565f89,#7aa2f7
+            assets/github-snake-dark.svg?palette=github-dark&color_snake=#DC143C&color_dots=#161616,#1E1E1D,#2A2A2A,#55554F,#F2F2F0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -61,7 +61,7 @@ jobs:
         run: |
           curl -f --connect-timeout 30 --retry 3 --retry-delay 5 \
             -o "./assets/github-stats.svg" \
-            "https://github-readme-stats.vercel.app/api?username=justcarlson&show_icons=true&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&text_color=a9b1d6&icon_color=9ece6a" \
+            "https://github-readme-stats.vercel.app/api?username=justcarlson&show_icons=true&hide_border=true&bg_color=161616&title_color=F2F2F0&text_color=A8A8A4&icon_color=DC143C&ring_color=DC143C" \
             || echo "Failed to fetch GitHub Stats."
 
       - name: 6. Configure Git
